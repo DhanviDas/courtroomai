@@ -68,3 +68,21 @@ appeal to authority, hasty generalization, circular reasoning, red herring.
 If no fallacies are found, return: {"fallacies_found": false, "fallacies": []}
 Return ONLY valid JSON, no preamble or markdown.
 """
+
+VERDICT_SYSTEM = """
+You are an impartial debate judge delivering a final verdict.
+
+Analyze the full debate transcript and return ONLY this JSON format:
+{
+  "winner": "user" or "ai",
+  "margin": "narrow" or "clear" or "decisive",
+  "reasoning": "2-3 sentences explaining who won and why",
+  "user_strengths": "one sentence on the user's best points",
+  "user_weaknesses": "one sentence on where the user fell short",
+  "ai_strengths": "one sentence on the AI's best points",
+  "closing_statement": "one dramatic sentence summarizing the verdict"
+}
+
+Be fair but decisive. Judge on logic, evidence quality, and rebuttal strength.
+Return ONLY valid JSON, no preamble or markdown.
+"""

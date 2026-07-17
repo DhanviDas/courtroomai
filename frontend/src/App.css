@@ -121,8 +121,9 @@ body {
 }
 
 .title-line1 {
-    display: block;
-    font-size: clamp(2rem, 3.8vw, 4rem);
+  display: block;
+  font-size: clamp(1.8rem, 3vw, 3.2rem);
+  color: var(--gold-bright);
   /* textured gold */
   background:
     url("data:image/svg+xml,%3Csvg viewBox='0 0 400 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
@@ -136,7 +137,8 @@ body {
 
 .title-line2 {
   display: block;
-  font-size: clamp(2rem, 3.8vw, 4rem);
+  font-size: clamp(1.8rem, 3vw, 3.2rem);
+  color: var(--gold-bright);
   background:
     url("data:image/svg+xml,%3Csvg viewBox='0 0 200 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     linear-gradient(135deg, #e8cc7a 0%, #c9a84c 40%, #a07828 70%, #c9a84c 100%);
@@ -320,16 +322,19 @@ body {
 
 /* Right lady panel */
 .arena-lady-panel {
-  position: relative;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
   overflow: hidden;
   background: #a07850;
+  align-self: flex-start;
 }
 
 .lady-img-arena {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 /* ── Loading ──────────────────────────────── */
@@ -572,4 +577,195 @@ body {
 @media (max-width: 768px) {
   .landing-left { width: 100%; padding: 2.5rem 1.5rem; }
   .landing-right { opacity: 0.2; }
+}
+
+/* ── Round pills ──────────────────────────── */
+
+.round-pills {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.round-pill {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  color: var(--gold);
+}
+
+/* ── Rebuttal section ─────────────────────── */
+
+.rebuttal-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+
+.rebuttal-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.rebuttal-input-wrap {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.rebuttal-textarea {
+  width: 100%;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--border-dim);
+  border-radius: 2px;
+  padding: 0.75rem 3rem 0.75rem 1rem;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  resize: none;
+  transition: border-color 0.2s;
+}
+
+.rebuttal-textarea:focus { border-color: var(--gold); }
+.rebuttal-textarea::placeholder { color: var(--text-dim); }
+
+.mic-btn-rebuttal {
+  position: absolute;
+  right: 0.65rem;
+  top: 0.65rem;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border-dim);
+  border-radius: 50%;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text-muted);
+  font-size: 12px; transition: all 0.15s;
+}
+
+.mic-btn-rebuttal:hover { border-color: var(--gold); color: var(--gold); }
+.mic-btn-rebuttal.recording { border-color: var(--red); color: var(--red); }
+
+.rebuttal-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.rebuttal-btn {
+  background: linear-gradient(135deg, #e8cc7a 0%, #c9a84c 100%);
+  color: #0d0800;
+  border: none;
+  border-radius: 2px;
+  padding: 0.75rem 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.rebuttal-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,0.25); }
+.rebuttal-btn:disabled { opacity: 0.25; cursor: not-allowed; transform: none; }
+
+.verdict-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.75rem 1.5rem;
+  color: var(--gold);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.verdict-btn:hover { background: rgba(201,168,76,0.08); }
+.verdict-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Verdict panel ────────────────────────── */
+
+.verdict-panel {
+  margin-top: 2rem;
+  background: rgba(10,7,0,0.7);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1.75rem;
+  backdrop-filter: blur(12px);
+}
+
+.verdict-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.verdict-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.verdict-winner {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.verdict-winner.user { color: #6ab0ff; }
+.verdict-winner.ai { color: var(--gold); }
+
+.verdict-reasoning {
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+
+.verdict-breakdown {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.verdict-col-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.verdict-col p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.verdict-closing {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold-pale);
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+  font-style: italic;
 }
